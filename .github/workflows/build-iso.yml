@@ -37,33 +37,10 @@ jobs:
           chmod +x scripts/patch-iso-bootloader.sh || true
           chmod +x bootloader/nightboot-uefi/build.sh || true
 
-      - name: Build NightBoot (custom UEFI bootloader)
-        run: |
-          set -euo pipefail
-          cd bootloader/nightboot-uefi
-          ./build.sh
-          ls -lh nightbootx64.efi
-          cd ../..
-          mkdir -p archiso/profile/efiboot/EFI/BOOT
-          mkdir -p archiso/profile/efiboot/EFI/nightos
-          cp bootloader/nightboot-uefi/nightbootx64.efi archiso/profile/efiboot/EFI/nightos/nightbootx64.efi
-          # also drop as default BOOTX64 so firmware can pick it if loader entries missing
-          cp bootloader/nightboot-uefi/nightbootx64.efi archiso/profile/efiboot/EFI/BOOT/BOOTx64.EFI
-          echo "NightBoot staged into profile efiboot"
-
       - name: Build ISO
         run: |
           mkdir -p /tmp/nightos-work out
           mkarchiso -v -w /tmp/nightos-work -o out archiso/profile
-
-      - name: Patch ISO boot image with NightBoot
-        run: |
-          set -euo pipefail
-          ISO=$(ls out/*.iso | head -n1)
-          echo "Patching $ISO with NightBoot..."
-          ./scripts/patch-iso-bootloader.sh "$ISO" bootloader/nightboot-uefi/nightbootx64.efi
-          # refresh checksum
-          (cd out && sha256sum "$(basename "$ISO")" > "$(basename "$ISO").sha256")
 
       - name: Rename artifact
         run: |
