@@ -11,6 +11,7 @@ on:
       - 'branding/**'
       - 'configs/**'
       - 'scripts/**'
+      - 'bootloader/**'
       - '.github/workflows/build-iso.yml'
 
 jobs:
@@ -22,33 +23,47 @@ jobs:
     timeout-minutes: 60
 
     steps:
-      - name: Install build deps
-        run: |
-          pacman -Syu --noconfirm archiso git base-devel grub dosfstools erofs-utils squashfs-tools xorriso mtools mingw-w64-gcc make
-
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare profile payload
+      - name: Install archiso deps
         run: |
-          rm -rf archiso/profile/airootfs/opt/night-os
-          mkdir -p archiso/profile/airootfs/opt/night-os
-          cp -a branding configs installer night-pets night-settings night-store night-welcome scripts archiso/profile/airootfs/opt/night-os/
-          mkdir -p archiso/profile/airootfs/etc/skel/.config/autostart
-          cat > archiso/profile/airootfs/etc/skel/.config/autostart/night-pets.desktop << 'DESK'
-          [Desktop Entry]
-          Type=Application
-          Name=Night Pets
-          Exec=/usr/local/bin/night-pets
-          X-GNOME-Autostart-enabled=true
-          DESK
-          chmod +x scripts/*.sh archiso/profile/airootfs/usr/local/bin/* || true
-          chmod +x archiso/profile/airootfs/usr/share/night-os/logo-color.sh archiso/profile/airootfs/etc/profile.d/nightos-logo.sh || true
+          pacman -Syu --noconfirm
+          pacman -S --noconfirm archiso git dosfstools e2fsprogs mtools squashfs-tools xorriso grub gnu-efi make gcc binutils
+
+      - name: Prepare profile
+        run: |
+          chmod +x scripts/build-iso.sh || true
+          chmod +x scripts/patch-iso-bootloader.sh || true
+          chmod +x bootloader/nightboot-uefi/build.sh || true
+
+      - name: Build NightBoot (custom UEFI bootloader)
+        run: |
+          set -euo pipefail
+          cd bootloader/nightboot-uefi
+          ./build.sh
+          ls -lh nightbootx64.efi
+          cd ../..
+          mkdir -p archiso/profile/efiboot/EFI/BOOT
+          mkdir -p archiso/profile/efiboot/EFI/nightos
+          cp bootloader/nightboot-uefi/nightbootx64.efi archiso/profile/efiboot/EFI/nightos/nightbootx64.efi
+          # also drop as default BOOTX64 so firmware can pick it if loader entries missing
+          cp bootloader/nightboot-uefi/nightbootx64.efi archiso/profile/efiboot/EFI/BOOT/BOOTx64.EFI
+          echo "NightBoot staged into profile efiboot"
 
       - name: Build ISO
         run: |
           mkdir -p /tmp/nightos-work out
           mkarchiso -v -w /tmp/nightos-work -o out archiso/profile
+
+      - name: Patch ISO boot image with NightBoot
+        run: |
+          set -euo pipefail
+          ISO=$(ls out/*.iso | head -n1)
+          echo "Patching $ISO with NightBoot..."
+          ./scripts/patch-iso-bootloader.sh "$ISO" bootloader/nightboot-uefi/nightbootx64.efi
+          # refresh checksum
+          (cd out && sha256sum "$(basename "$ISO")" > "$(basename "$ISO").sha256")
 
       - name: Rename artifact
         run: |

@@ -2,7 +2,7 @@
 # shellcheck disable=SC2034
 
 iso_name="nightos"
-iso_label="NIGHT_OS_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
+iso_label="NIGHTOS"
 iso_publisher="Night OS <https://nightos.local>"
 iso_application="Night OS Live / Installer"
 iso_version="$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y.%m.%d)"
