@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Install Night OS
+Exec=pkexec /usr/local/bin/nightos-installer
+Icon=system-software-install
+Categories=System;

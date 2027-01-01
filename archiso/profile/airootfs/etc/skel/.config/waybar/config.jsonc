@@ -1,0 +1,54 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 36,
+  "margin-top": 6,
+  "margin-left": 10,
+  "margin-right": 10,
+  "spacing": 8,
+  "modules-left": ["custom/night", "niri/workspaces", "niri/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["tray", "pulseaudio", "network", "cpu", "memory", "battery", "custom/power"],
+  "custom/night": {
+    "format": "  Night OS",
+    "tooltip": "Night OS - click for settings",
+    "on-click": "night-settings"
+  },
+  "niri/workspaces": {
+    "format": "{index}"
+  },
+  "niri/window": {
+    "format": "{title}",
+    "max-length": 50,
+    "separate-outputs": true
+  },
+  "clock": {
+    "format": "{:%H:%M  %d.%m}",
+    "tooltip-format": "{:%A, %d %B %Y}"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "muted",
+    "format-icons": { "default": ["vol"] },
+    "on-click": "pavucontrol"
+  },
+  "network": {
+    "format-wifi": "wifi {signalStrength}%",
+    "format-ethernet": "eth",
+    "format-disconnected": "offline",
+    "tooltip-format": "{essid} {ipaddr}"
+  },
+  "cpu": { "format": "cpu {usage}%" },
+  "memory": { "format": "ram {}%" },
+  "battery": {
+    "format": "bat {capacity}%",
+    "format-charging": "chg {capacity}%",
+    "states": { "warning": 25, "critical": 10 }
+  },
+  "tray": { "spacing": 8 },
+  "custom/power": {
+    "format": "power",
+    "on-click": "wlogout || niri msg action quit",
+    "tooltip": "Power menu"
+  }
+}

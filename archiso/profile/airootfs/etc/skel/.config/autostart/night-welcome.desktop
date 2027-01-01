@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Night OS Welcome
+Exec=/usr/local/bin/night-welcome
+Icon=help-about
+X-GNOME-Autostart-enabled=true

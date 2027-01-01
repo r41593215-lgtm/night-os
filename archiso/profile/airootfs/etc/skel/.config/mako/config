@@ -1,0 +1,11 @@
+background-color=#1a172acc
+text-color=#ece8ff
+border-color=#8b6dffaa
+border-radius=12
+border-size=2
+default-timeout=5000
+font=Inter 11
+margin=10
+padding=12
+max-icon-size=48
+layer=overlay

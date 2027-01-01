@@ -1,0 +1,113 @@
+# Base
+base
+linux
+linux-firmware
+linux-headers
+mkinitcpio
+mkinitcpio-archiso
+networkmanager
+network-manager-applet
+sudo
+vim
+nano
+git
+wget
+curl
+rsync
+unzip
+zip
+man-db
+man-pages
+
+# Boot / fs
+grub
+efibootmgr
+os-prober
+dosfstools
+ntfs-3g
+exfatprogs
+btrfs-progs
+xfsprogs
+e2fsprogs
+lvm2
+cryptsetup
+parted
+gparted
+
+# Display / audio
+mesa
+vulkan-intel
+vulkan-radeon
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+pavucontrol
+
+# KDE Plasma
+plasma-meta
+kde-applications-meta
+sddm
+sddm-kcm
+konsole
+dolphin
+kate
+ark
+gwenview
+spectacle
+
+# Niri
+niri
+xwayland-satellite
+waybar
+fuzzel
+mako
+swaylock
+swaybg
+xdg-desktop-portal-gtk
+xdg-desktop-portal-gnome
+alacritty
+foot
+
+# Apps base
+firefox
+mpv
+imv
+fastfetch
+starship
+zsh
+zsh-completions
+wl-clipboard
+grim
+slurp
+
+# Store / packaging
+flatpak
+packagekit
+python
+python-gobject
+python-cairo
+gtk4
+libadwaita
+python-yaml
+python-requests
+
+# AUR helper build deps (yay installed in firstboot/installer step)
+go
+base-devel
+
+# Fonts / theme
+noto-fonts
+noto-fonts-cjk
+noto-fonts-emoji
+ttf-jetbrains-mono-nerd
+papirus-icon-theme
+
+# Misc
+xdg-user-dirs
+polkit-gnome
+brightnessctl
+bluez
+bluez-utils
+blueman
+cage

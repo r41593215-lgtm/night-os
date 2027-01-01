@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Night Store
+Comment=Install apps, Flatpaks, AUR packages and components
+Exec=night-store
+Icon=night-store
+Terminal=false
+Type=Application
+Categories=System;PackageManager;Settings;
+Keywords=store;apps;install;flatpak;aur;pacman;

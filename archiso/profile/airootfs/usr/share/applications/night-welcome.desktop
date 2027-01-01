@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Night Welcome
+Exec=/usr/local/bin/night-welcome
+Icon=help-about
+Categories=Utility;

@@ -1,0 +1,38 @@
+format = """$username$hostname$directory$git_branch$git_status$cmd_duration
+$character"""
+add_newline = true
+
+[character]
+success_symbol = "[🌙 ❯](bold #b48ead)"
+error_symbol = "[🌙 ❯](bold #bf616a)"
+vimcmd_symbol = "[🌙 ❮](bold #a3be8c)"
+
+[username]
+style_user = "bold #c4a7e7"
+style_root = "bold #eb6f92"
+format = "[$user]($style) "
+show_always = true
+
+[hostname]
+ssh_only = false
+format = "on [NightOS]($style) "
+style = "bold #9ccfd8"
+
+[directory]
+style = "bold #7aa2f7"
+truncation_length = 3
+truncate_to_repo = true
+format = "in [$path]($style) "
+
+[git_branch]
+symbol = " "
+style = "bold #f6c177"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "bold #eb6f92"
+format = "([$all_status$ahead_behind]($style)) "
+
+[cmd_duration]
+min_time = 800
+format = "took [$duration](bold #908caa) "

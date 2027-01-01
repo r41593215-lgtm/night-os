@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Night Wallpaper
+Exec=sh -c 'swaybg -i ~/.config/night-os/wallpaper.png -m fill'
+X-GNOME-Autostart-enabled=true

@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec /usr/bin/python3 /opt/night-os/night-store/src/night-store.py "$@"

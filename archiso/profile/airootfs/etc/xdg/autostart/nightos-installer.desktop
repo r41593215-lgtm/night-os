@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Night OS Installer
+Exec=/usr/local/bin/nightos-installer
+Icon=system-software-install
+OnlyShowIn=GNOME;KDE;niri;
+X-GNOME-Autostart-enabled=true

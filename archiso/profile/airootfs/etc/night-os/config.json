@@ -1,0 +1,15 @@
+{
+  "desktop": "both",
+  "theme": "dark",
+  "accent": "#7c5cff",
+  "wallpaper": "/usr/share/backgrounds/nightos/night-glow.jpg",
+  "bootloader_style": "liquid-glass",
+  "firstboot_done": false,
+  "pets": {
+    "luna": true,
+    "cat": true,
+    "cat_skin": "black",
+    "cat_eyes": "yellow",
+    "goose": false
+  }
+}

@@ -1,0 +1,103 @@
+# Night OS GRUB theme - "Liquid Glass"
+# Default: glass panel, blur-like gradient background, Night OS branding.
+
+desktop-image: "background.png"
+desktop-color: "#0b0b1a"
+title-text: ""
+terminal-font: "Unifont Regular 16"
+terminal-left: "10%"
+terminal-top: "20%"
+terminal-width: "80%"
+terminal-height: "60%"
+terminal-box: "terminal_*.png"
+
++ image {
+    left = 50%-64
+    top = 8%
+    width = 128
+    height = 128
+    file = "night_logo.png"
+}
+
++ label {
+    left = 50%-200
+    top = 8%+140
+    width = 400
+    height = 40
+    text = "Night OS"
+    font = "Unifont Regular 32"
+    color = "#e8e0ff"
+    align = "center"
+}
+
++ label {
+    left = 50%-200
+    top = 8%+180
+    width = 400
+    height = 24
+    text = "liquid glass boot"
+    font = "Unifont Regular 16"
+    color = "#a89cc8"
+    align = "center"
+}
+
++ boot_menu {
+    left = 50%-400
+    top = 30%
+    width = 800
+    height = 45%
+    item_font = "Unifont Regular 20"
+    item_color = "#c8c0e0"
+    selected_item_font = "Unifont Regular 20"
+    selected_item_color = "#ffffff"
+    icon_width = 32
+    icon_height = 32
+    item_icon_space = 20
+    item_height = 48
+    item_padding = 10
+    item_spacing = 8
+    selected_item_pixmap_style = "select_*.png"
+    menu_pixmap_style = "panel.png"
+    scrollbar = false
+}
+
++ progress_bar {
+    id = "__timeout__"
+    left = 50%-200
+    top = 82%
+    width = 400
+    height = 24
+    font = "Unifont Regular 14"
+    text_color = "#d0c8f0"
+    text = "@TIMEOUT_NOTIFICATION_LONG@"
+    bar_style = "progress_bar_*.png"
+    highlight_style = "progress_bar_hl_*.png"
+}
+
++ label {
+    left = 50%-200
+    top = 90%
+    width = 400
+    height = 24
+    text = "↑↓ select   Enter boot   e edit   c cmd"
+    font = "Unifont Regular 14"
+    color = "#8078a0"
+    align = "center"
+}
+
+# NIGHT_PETS_BEGIN
++ image {
+    left = 60
+    top = 100%-120
+    width = 96
+    height = 96
+    file = "icons/pet_luna.png"
+}
++ image {
+    left = 170
+    top = 100%-110
+    width = 90
+    height = 90
+    file = "icons/pet_cat.png"
+}
+# NIGHT_PETS_END

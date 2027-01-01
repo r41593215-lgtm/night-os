@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Night Pets
+Exec=/usr/local/bin/night-pets
+Icon=applications-games
+Categories=Utility;

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Auto-start installer on live ISO (Plasma wayland session).
+exec python3 /usr/share/nightos-installer/nightos-installer.py

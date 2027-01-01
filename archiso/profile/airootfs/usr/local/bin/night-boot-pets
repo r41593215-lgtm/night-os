@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Regenerates GRUB theme pet layer based on /etc/night-os/config.json
+# Called by pacman hook or manually after changing pets in Night Settings.
+set -euo pipefail
+CFG="/etc/night-os/config.json"
+THEME="/boot/grub/themes/night-glass/theme.txt"
+ICON_DIR="/boot/grub/themes/night-glass/icons"
+[ -f "$CFG" ] || exit 0
+
+luna=$(python3 -c "import json; c=json.load(open('$CFG')); print('1' if c.get('pets',{}).get('luna') else '0')" 2>/dev/null || echo 1)
+catp=$(python3 -c "import json; c=json.load(open('$CFG')); print('1' if c.get('pets',{}).get('cat') else '0')" 2>/dev/null || echo 1)
+goose=$(python3 -c "import json; c=json.load(open('$CFG')); print('1' if c.get('pets',{}).get('goose') else '0')" 2>/dev/null || echo 0)
+cat_color=$(python3 -c "import json; c=json.load(open('$CFG')); print(c.get('pets',{}).get('cat_color','#89b4fa'))" 2>/dev/null || echo "#89b4fa")
+
+# pick cat icon by color (rough)
+cat_icon="pet_cat.png"
+case "$cat_color" in
+  *ff*9f*|*fa*a0*|*orange*) cat_icon="pet_cat_orange.png" ;;
+  *fff*|*f5*f5*|*white*) cat_icon="pet_cat_white.png" ;;
+  *1e1e*|*111*|*black*|*4545*) cat_icon="pet_cat_black.png" ;;
+esac
+
+# strip old pet block
+tmp=$(mktemp)
+awk '/# NIGHT_PETS_BEGIN/{skip=1} /# NIGHT_PETS_END/{skip=0;next} !skip{print}' "$THEME" > "$tmp"
+
+cat >> "$tmp" <<BLOCK
+# NIGHT_PETS_BEGIN
+BLOCK
+
+x=60
+if [ "$luna" = "1" ]; then
+  cat >> "$tmp" <<BLOCK
++ image {
+    left = ${x}
+    top = 100%-120
+    width = 96
+    height = 96
+    file = "icons/pet_luna.png"
+}
+BLOCK
+  x=$((x+110))
+fi
+if [ "$catp" = "1" ]; then
+  cat >> "$tmp" <<BLOCK
++ image {
+    left = ${x}
+    top = 100%-110
+    width = 90
+    height = 90
+    file = "icons/${cat_icon}"
+}
+BLOCK
+  x=$((x+110))
+fi
+if [ "$goose" = "1" ]; then
+  cat >> "$tmp" <<BLOCK
++ image {
+    left = ${x}
+    top = 100%-115
+    width = 100
+    height = 100
+    file = "icons/pet_goose.png"
+}
+BLOCK
+fi
+echo "# NIGHT_PETS_END" >> "$tmp"
+mv "$tmp" "$THEME"
+echo "night-boot-pets: updated theme (luna=$luna cat=$catp goose=$goose)"

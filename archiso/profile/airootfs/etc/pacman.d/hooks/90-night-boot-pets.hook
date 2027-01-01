@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = grub
+
+[Action]
+Description = Night OS: refresh GRUB pet layer
+When = PostTransaction
+Exec = /usr/local/bin/night-boot-pets
