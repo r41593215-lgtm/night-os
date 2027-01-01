@@ -5,7 +5,7 @@ OBJCOPY     := objcopy
 
 EFIINC      := /usr/include/efi
 EFIINCS     := -I$(EFIINC) -I$(EFIINC)/$(ARCH) -I$(EFIINC)/protocol
-CFLAGS      := -O2 -Wall -Wextra -fno-stack-protector -fpic -fshort-wchar -mno-red-zone -maccumulate-outgoing-args \
+CFLAGS      := -O2 -Wall -Wextra -fno-stack-protector -fpic -fshort-wchar -mno-red-zone -maccumulate-outgoing-args -ffreestanding -fno-builtin \
                -DEFI_FUNCTION_WRAPPER -DGNU_EFI_USE_MS_ABI $(EFIINCS) -ffreestanding
 
 # gnu-efi lib locations (Arch vs Debian)
