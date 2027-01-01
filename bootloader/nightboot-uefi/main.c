@@ -7,11 +7,15 @@
 #include <efi.h>
 #include <efilib.h>
 
-/* freestanding shims (gnu-efi link can emit these references) */
-UINTN strlen(const char *s){ const char *p=s; while(*p) p++; return (UINTN)(p-s); }
-int strcmp(const char *a,const char *b){ while(*a && (*a==*b)){a++;b++;} return (unsigned char)*a-(unsigned char)*b; }
-void *memcpy(void *d,const void *s,UINTN n){ unsigned char *dd=d; const unsigned char *ss=s; while(n--) *dd++=*ss++; return d; }
-void *memset(void *d,int c,UINTN n){ unsigned char *dd=d; while(n--) *dd++=(unsigned char)c; return d; }
+/* freestanding shims (gnu-efi link can emit these references) - static to avoid libefi conflicts */
+static UINTN nb_strlen(const char *s){ const char *p=s; while(*p) p++; return (UINTN)(p-s); }
+static int nb_strcmp(const char *a,const char *b){ while(*a && (*a==*b)){ a++; b++; } return (unsigned char)*a-(unsigned char)*b; }
+static void *nb_memcpy(void *d, const void *s, UINTN n){ unsigned char *p=d; const unsigned char *q=s; while(n--) *p++=*q++; return d; }
+static void *nb_memset(void *d, int c, UINTN n){ unsigned char *p=d; while(n--) *p++=(unsigned char)c; return d; }
+#define strlen nb_strlen
+#define strcmp nb_strcmp
+#define memcpy nb_memcpy
+#define memset nb_memset
 
 #ifndef CHAR_CARRIAGE_RETURN
 #define CHAR_CARRIAGE_RETURN 0x000D
