@@ -7,13 +7,18 @@
 #include <efi.h>
 #include <efilib.h>
 
+#ifndef CHAR_CARRIAGE_RETURN
+#define CHAR_CARRIAGE_RETURN 0x000D
+#endif
+
 #ifndef EFI_LOAD_FILE2_PROTOCOL_GUID
 #define EFI_LOAD_FILE2_PROTOCOL_GUID \
   { 0x4006c0c1, 0xfcb3, 0x403e, { 0x99, 0x6d, 0x4a, 0x6c, 0x87, 0x24, 0xe0, 0x6d } }
 #endif
 
 static EFI_GUID gLoadFile2Guid = EFI_LOAD_FILE2_PROTOCOL_GUID;
-static EFI_GUID gLinuxInitrdMediaGuid = LINUX_EFI_INITRD_MEDIA_GUID;
+/* Linux EFI initrd media GUID: 5568e427-68fc-4f3d-ac74-ca555231cc68 */
+static EFI_GUID gLinuxInitrdMediaGuid = { 0x5568e427, 0x68fc, 0x4f3d, { 0xac, 0x74, 0xca, 0x55, 0x52, 0x31, 0xcc, 0x68 } };
 static EFI_GUID gEfiLoadedImageGuid = EFI_LOADED_IMAGE_PROTOCOL_GUID;
 static EFI_GUID gEfiSimpleFsGuid = EFI_SIMPLE_FILE_SYSTEM_PROTOCOL_GUID;
 static EFI_GUID gEfiDevicePathGuid = EFI_DEVICE_PATH_PROTOCOL_GUID;
