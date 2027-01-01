@@ -7,11 +7,11 @@
 #include <efi.h>
 #include <efilib.h>
 
-/* freestanding shims (gnu-efi link can emit these references) - static to avoid libefi conflicts */
-static UINTN nb_strlen(const char *s){ const char *p=s; while(*p) p++; return (UINTN)(p-s); }
-static int nb_strcmp(const char *a,const char *b){ while(*a && (*a==*b)){ a++; b++; } return (unsigned char)*a-(unsigned char)*b; }
-static void *nb_memcpy(void *d, const void *s, UINTN n){ unsigned char *p=d; const unsigned char *q=s; while(n--) *p++=*q++; return d; }
-static void *nb_memset(void *d, int c, UINTN n){ unsigned char *p=d; while(n--) *p++=(unsigned char)c; return d; }
+/* freestanding shims (gcc may optimize loops into libc calls) */
+__attribute__((used,noinline,optimize("no-tree-loop-distribute-patterns"))) static UINTN nb_strlen(const char *s){ const char *p=s; while(*p) p++; return (UINTN)(p-s); }
+__attribute__((used,noinline,optimize("no-tree-loop-distribute-patterns"))) static int nb_strcmp(const char *a,const char *b){ while(*a && (*a==*b)){ a++; b++; } return (unsigned char)*a-(unsigned char)*b; }
+__attribute__((used,noinline,optimize("no-tree-loop-distribute-patterns"))) static void *nb_memcpy(void *d, const void *s, UINTN n){ unsigned char *p=d; const unsigned char *q=s; while(n--) *p++=*q++; return d; }
+__attribute__((used,noinline,optimize("no-tree-loop-distribute-patterns"))) static void *nb_memset(void *d, int c, UINTN n){ unsigned char *p=d; while(n--) *p++=(unsigned char)c; return d; }
 #define strlen nb_strlen
 #define strcmp nb_strcmp
 #define memcpy nb_memcpy
