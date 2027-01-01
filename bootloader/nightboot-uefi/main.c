@@ -7,6 +7,12 @@
 #include <efi.h>
 #include <efilib.h>
 
+/* freestanding shims (gnu-efi link can emit these references) */
+UINTN strlen(const char *s){ const char *p=s; while(*p) p++; return (UINTN)(p-s); }
+int strcmp(const char *a,const char *b){ while(*a && (*a==*b)){a++;b++;} return (unsigned char)*a-(unsigned char)*b; }
+void *memcpy(void *d,const void *s,UINTN n){ unsigned char *dd=d; const unsigned char *ss=s; while(n--) *dd++=*ss++; return d; }
+void *memset(void *d,int c,UINTN n){ unsigned char *dd=d; while(n--) *dd++=(unsigned char)c; return d; }
+
 #ifndef CHAR_CARRIAGE_RETURN
 #define CHAR_CARRIAGE_RETURN 0x000D
 #endif
