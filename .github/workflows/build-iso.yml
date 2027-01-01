@@ -24,7 +24,7 @@ jobs:
     steps:
       - name: Install build deps
         run: |
-          pacman -Syu --noconfirm archiso git base-devel grub dosfstools erofs-utils squashfs-tools xorriso mtools
+          pacman -Syu --noconfirm archiso git base-devel grub dosfstools erofs-utils squashfs-tools xorriso mtools mingw-w64-gcc make
 
       - name: Checkout
         uses: actions/checkout@v4
