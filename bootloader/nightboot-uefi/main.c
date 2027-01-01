@@ -186,7 +186,6 @@ static EFI_STATUS InstallInitrd(VOID *initrd, UINTN size, EFI_HANDLE *outHandle)
     if (!gInitrdCtx) return EFI_OUT_OF_RESOURCES;
     gInitrdCtx->base = initrd;
     gInitrdCtx->size = size;
-    gInitrdCtx->lf2.LoadFile = InitrdLoadFile2;
 
     struct {
         VENDOR_DEVICE_PATH vendor;
