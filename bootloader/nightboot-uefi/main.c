@@ -7,15 +7,12 @@
 #include <efi.h>
 #include <efilib.h>
 
-/* freestanding shims (gcc may optimize loops into libc calls) */
-__attribute__((used,noinline,optimize("no-tree-loop-distribute-patterns"))) static UINTN nb_strlen(const char *s){ const char *p=s; while(*p) p++; return (UINTN)(p-s); }
-__attribute__((used,noinline,optimize("no-tree-loop-distribute-patterns"))) static int nb_strcmp(const char *a,const char *b){ while(*a && (*a==*b)){ a++; b++; } return (unsigned char)*a-(unsigned char)*b; }
-__attribute__((used,noinline,optimize("no-tree-loop-distribute-patterns"))) static void *nb_memcpy(void *d, const void *s, UINTN n){ unsigned char *p=d; const unsigned char *q=s; while(n--) *p++=*q++; return d; }
-__attribute__((used,noinline,optimize("no-tree-loop-distribute-patterns"))) static void *nb_memset(void *d, int c, UINTN n){ unsigned char *p=d; while(n--) *p++=(unsigned char)c; return d; }
-#define strlen nb_strlen
-#define strcmp nb_strcmp
-#define memcpy nb_memcpy
-#define memset nb_memset
+/* freestanding shims - real symbol names; weak to avoid conflicts with libefi */
+__attribute__((used, weak, optimize("no-builtin-strlen","no-tree-loop-distribute-patterns"))) UINTN strlen(const char *s){ const char *p=s; while(*p) p++; return (UINTN)(p-s); }
+__attribute__((used, weak, optimize("no-builtin-strcmp","no-tree-loop-distribute-patterns"))) int strcmp(const char *a,const char *b){ while(*a && (*a==*b)){ a++; b++; } return (unsigned char)*a-(unsigned char)*b; }
+__attribute__((used, weak, optimize("no-builtin-memcpy","no-tree-loop-distribute-patterns"))) void *memcpy(void *d, const void *s, UINTN n){ unsigned char *p=(unsigned char*)d; const unsigned char *q=(const unsigned char*)s; for(UINTN i=0;i<n;i++) p[i]=q[i]; return d; }
+__attribute__((used, weak, optimize("no-builtin-memset","no-tree-loop-distribute-patterns"))) void *memset(void *d, int c, UINTN n){ unsigned char *p=(unsigned char*)d; for(UINTN i=0;i<n;i++) p[i]=(unsigned char)c; return d; }
+__attribute__((used, weak, optimize("no-builtin-memcmp","no-tree-loop-distribute-patterns"))) int memcmp(const void *a, const void *b, UINTN n){ const unsigned char *p=(const unsigned char*)a,*q=(const unsigned char*)b; for(UINTN i=0;i<n;i++){ if(p[i]!=q[i]) return (int)p[i]-(int)q[i]; } return 0; }
 
 #ifndef CHAR_CARRIAGE_RETURN
 #define CHAR_CARRIAGE_RETURN 0x000D
