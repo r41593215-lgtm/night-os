@@ -111,3 +111,7 @@ bluez
 bluez-utils
 blueman
 cage
+syslinux
+memtest86+
+memtest86+-efi
+edk2-shell
